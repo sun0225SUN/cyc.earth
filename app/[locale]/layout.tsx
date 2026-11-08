@@ -3,6 +3,7 @@ import { Geist } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { UmamiAnalytics } from '@/_app/analytics/umami'
+import { NoiseBg } from '@/_app/background/noise-bg'
 import { CommandMenu } from '@/features/command-menu'
 import { ThemeProvider } from '@/features/theme'
 import { routing } from '@/shared/i18n'
@@ -59,9 +60,10 @@ export default async function RootLayout({
       className={cn('h-full antialiased', 'font-sans', geist.variable)}
       suppressHydrationWarning
     >
-      <body className='flex min-h-full flex-col'>
+      <body className='bg-background text-foreground flex min-h-full flex-col dark:bg-transparent'>
         <NextIntlClientProvider>
           <ThemeProvider>
+            <NoiseBg />
             {children}
             <CommandMenu />
           </ThemeProvider>

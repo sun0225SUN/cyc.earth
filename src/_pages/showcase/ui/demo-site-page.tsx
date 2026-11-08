@@ -31,7 +31,7 @@ export async function DemoSitePage({ params }: DemoPageProps) {
   const t = await getTranslations('showcase')
 
   return (
-    <main className='bg-background text-foreground relative flex min-h-svh flex-col'>
+    <main className='text-foreground relative flex min-h-svh flex-col'>
       <div
         aria-hidden='true'
         className='pointer-events-none absolute inset-0'
