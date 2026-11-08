@@ -29,7 +29,8 @@
     "github": "GitHub",
     "open": "Open",
     "actions": "Actions",
-    "close": "Close command menu"
+    "close": "Close command menu",
+    "showcase": "Showcase"
   },
   "activityNames": {
     "lateNight": "Late-night Ride",
@@ -68,7 +69,8 @@
     "fast": "Fast",
     "resizeSheet": "Drag to resize",
     "fullscreen": "Full screen",
-    "exitFullscreen": "Exit full screen"
+    "exitFullscreen": "Exit full screen",
+    "showcase": "Showcase"
   },
   "rides": {
     "missingDataTitle": "Ride data is missing",
@@ -216,5 +218,21 @@
     "longest": "Longest ride",
     "averageDistance": "Average distance",
     "elevation": "Elevation"
+  },
+  "showcase": {
+    "title": "Showcase · cyc.earth",
+    "description": "A lanyard rail of sites. cyc.earth hangs first, then a handful of demo sites.",
+    "eyebrow": "Showcase · {count, plural, one {# site} other {# sites}}",
+    "heading": "A rail of sites you can flip through.",
+    "caption": "Brush along the rail, pull a badge down, then click to flip it.",
+    "flip": "Click or press Enter to flip the badge",
+    "back": "Click again or press Esc to turn it back",
+    "show": "Show",
+    "open": "Open",
+    "github": "GitHub",
+    "visit": "Visit",
+    "openMap": "Open the map",
+    "backToRail": "Back to the rail",
+    "backHome": "Back"
   }
 }

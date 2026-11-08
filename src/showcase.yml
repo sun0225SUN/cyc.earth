@@ -1,0 +1,27 @@
+- id: cyc
+  tone: 1
+  avatarSeed: cyc-earth
+  avatarBackground: c5d7f2
+  name: cyc.earth
+  role: Personal cycling home
+  team: Live · cyc.earth
+  bio: A globe of every ride, with a year heatmap, clustered tracks, and summary charts.
+  tags: [Globe, Heatmap, Tracks]
+- id: ridge
+  tone: 2
+  avatarSeed: ridge-notes
+  avatarBackground: c7e7d4
+  name: Ridge Notes
+  role: Climb journal
+  team: Demo · Notes
+  bio: "A quiet log of hills: grade, weather, and the gear you wish you had brought."
+  tags: [Climbs, Journal]
+- id: spoke
+  tone: 3
+  avatarSeed: spoke-room
+  avatarBackground: f3ddb4
+  name: Spoke Room
+  role: Neighborhood bike shop
+  team: Demo · Shop
+  bio: Service bookings, a small used wall, and the Saturday group ride that leaves from the door.
+  tags: [Service, Shop]

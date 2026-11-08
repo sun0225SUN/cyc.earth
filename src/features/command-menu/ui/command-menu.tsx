@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { startTransition, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { usePathname, useRouter } from '@/shared/i18n/navigation'
+import { getPathname, usePathname, useRouter } from '@/shared/i18n/navigation'
 import { hrefWithCurrentQuery } from '@/shared/lib/current-query'
 import { githubRepositoryUrl } from '@/shared/lib/site'
 import './command-menu.css'
@@ -49,13 +49,17 @@ export function CommandMenu() {
   const close = () => setOpen(false)
 
   const goTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
-      block: 'start',
-    })
     close()
+    if (pathname === '/') {
+      document.getElementById(id)?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+        block: 'start',
+      })
+      return
+    }
+    window.location.assign(`${getPathname({ locale, href: '/' })}#${id}`)
   }
 
   const toggleTheme = () => {
@@ -165,6 +169,18 @@ export function CommandMenu() {
                 >
                   <span>📊</span>
                   {t('summary')}
+                  <span className='raycast-meta'>{t('page')}</span>
+                </Command.Item>
+                <Command.Item
+                  onSelect={() => {
+                    close()
+                    router.push('/showcase')
+                  }}
+                  data-umami-event='command-goto'
+                  data-umami-event-target='showcase'
+                >
+                  <span>🪪</span>
+                  {t('showcase')}
                   <span className='raycast-meta'>{t('page')}</span>
                 </Command.Item>
                 <Command.Item

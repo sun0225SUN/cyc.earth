@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, Layers } from 'lucide-react'
+import { ArrowUpRight, Layers, Presentation } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import {
   type ReactNode,
@@ -11,6 +11,7 @@ import {
   useState,
 } from 'react'
 import type { Activity } from '@/entities/activity'
+import { Link } from '@/shared/i18n/navigation'
 import {
   mapboxToken,
   preloadRideMapStylePreviews,
@@ -241,7 +242,15 @@ export function HomeDeck({
           </section>
         </div>
         <div className='pointer-events-none fixed inset-x-4 bottom-4 z-30'>
-          <div className='absolute bottom-0 left-0'>
+          <div className='absolute bottom-0 left-0 flex flex-col items-center gap-3'>
+            <Link
+              href='/showcase?from=home'
+              aria-label={tMap('showcase')}
+              data-umami-event='home-showcase'
+              className='pointer-events-auto grid size-11 place-items-center rounded-full bg-white/20 shadow-lg backdrop-blur-md dark:bg-black/20'
+            >
+              <Presentation size={22} strokeWidth={2.25} />
+            </Link>
             <PageSwitch
               page={page}
               pageCount={2}

@@ -29,7 +29,8 @@
     "github": "GitHub",
     "open": "打开",
     "actions": "操作",
-    "close": "关闭命令菜单"
+    "close": "关闭命令菜单",
+    "showcase": "展示"
   },
   "activityNames": {
     "lateNight": "凌晨骑行",
@@ -68,7 +69,8 @@
     "fast": "快",
     "resizeSheet": "拖拽调整高度",
     "fullscreen": "全屏",
-    "exitFullscreen": "退出全屏"
+    "exitFullscreen": "退出全屏",
+    "showcase": "展示"
   },
   "rides": {
     "missingDataTitle": "骑行数据缺失",
@@ -216,5 +218,21 @@
     "longest": "最长距离",
     "averageDistance": "平均距离",
     "elevation": "累计爬升"
+  },
+  "showcase": {
+    "title": "展示 · cyc.earth",
+    "description": "一条站点挂绳。最前面是 cyc.earth，后面是几个示例网站。",
+    "eyebrow": "展示 · {count} 个站点",
+    "heading": "一条可以翻看的站点墙。",
+    "caption": "沿挂绳掠过选中，下拉工牌，再点击翻面。",
+    "flip": "点击或按 Enter 翻面",
+    "back": "再点一次或按 Esc 翻回正面",
+    "show": "显示",
+    "open": "打开",
+    "github": "GitHub",
+    "visit": "进入",
+    "openMap": "打开地图",
+    "backToRail": "回到挂绳",
+    "backHome": "返回"
   }
 }
