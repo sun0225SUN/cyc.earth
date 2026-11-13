@@ -638,7 +638,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
         {links.length > 0 && (
           <span
             aria-hidden='true'
-            className='absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em] transition-opacity duration-150 motion-reduce:transition-none'
+            className='absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em]'
             style={{ opacity: 'var(--drawn, 1)' }}
           >
             {links.map((link) => (
@@ -863,15 +863,15 @@ export function TeamLanyardRail({
       shadow.style.opacity = (0.85 + 0.15 * lift).toFixed(3)
     }
     const layer = linkLayers.current[i]
-    // shown from 9° off the back, kept through the spring overshoot (±24°) so focused links never blink out
-    const on =
-      !!layer &&
-      Math.abs(ry - 180) < (layer.style.visibility === 'visible' ? 24 : 9)
+    // the clickable links replace the printed ones only once the spring has stopped, so they do not slide across the badge while it overshoots
+    const tilt = ry - 180
+    const settled = Math.abs(tilt) < 0.6 && Math.abs(s.vry[i] ?? 0) < 12
     if (layer) {
-      layer.style.opacity = on ? '1' : '0'
-      layer.style.visibility = on ? 'visible' : 'hidden'
+      layer.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${tilt.toFixed(2)}deg)`
+      layer.style.opacity = settled ? '1' : '0'
+      layer.style.visibility = settled ? 'visible' : 'hidden'
     }
-    flip?.style.setProperty('--drawn', on ? '0' : '1')
+    flip?.style.setProperty('--drawn', settled ? '0' : '1')
   }, [])
 
   const step = React.useCallback(
@@ -1994,7 +1994,7 @@ export function TeamLanyardRail({
                           linkLayers.current[i] = node
                         }}
                         data-links
-                        className='pointer-events-none absolute left-0 transition-opacity duration-150 motion-reduce:transition-none'
+                        className='pointer-events-none absolute left-0'
                         style={{
                           top: cardOffset,
                           width: W,
