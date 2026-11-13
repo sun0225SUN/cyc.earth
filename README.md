@@ -4,7 +4,7 @@
   </p>
   <h2>Create a personal cycling home page</h2>
 
-  English | [简体中文](./README_zh.md)
+English | [简体中文](./README_zh.md)
 
   <p><a href="https://cyc.earth">https://cyc.earth</a></p>
 
@@ -168,6 +168,39 @@ Join the [Telegram Group](https://t.me/guoqidev/3) to chat about cyc.earth, shar
 ## 📝 License
 
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
+
+<a id="add-your-site"></a>
+
+## Add your site
+
+The [showcase](https://cyc.earth/showcase) hangs two live sites today: [Guoqi Sun](https://cyc.earth) and [asealvin's rides](https://cycling.asealvin.com). The third card is an open slot. It links here.
+
+Add yours by pull request:
+
+1. Fork the repository and add one entry to [`src/showcase.yml`](src/showcase.yml), after the existing sites.
+2. Open a pull request. A title like `:sparkles: feat(showcase): add <name>` fits the commit style.
+3. After it is merged, the card shows on the showcase. The empty slot stays at the end.
+
+```yaml
+- id: your-id
+  tone: 3
+  avatarUrl: https://example.com/avatar.png
+  name: Your name
+  role: One short line
+  team: Live · your.domain
+  bio: One or two sentences about the site.
+  tags: [Rides, Globe]
+  url: https://your.domain
+  zh:
+    role: 一行说明
+    team: 在线 · your.domain
+    bio: 一两句介绍。
+    tags: [骑行, 地球仪]
+```
+
+`id` is unique. `tone` is a number from 1 to 5. `url` is the public `https` site. Set `avatarUrl`, or omit it and set `avatarSeed` plus `avatarBackground` (6 hex digits, no `#`). `zh` is optional. Chinese visitors then see that copy; otherwise the English fields are used. Keep `team` short, about the length of `Live · cyc.earth`. A longer line is clipped on the badge. The number under the barcode is a hash of `url`.
+
+Keep the entry public. Do not add tokens, private hosts, or ride files.
 
 ## 🤝 Contributing
 

@@ -4,7 +4,7 @@
   </p>
   <h2>创建你的个人骑行主页</h2>
 
-  [English](./README.md) | 简体中文
+[English](./README.md) | 简体中文
 
   <p><a href="https://cyc.earth">https://cyc.earth</a></p>
 
@@ -168,6 +168,39 @@ Agent 说明在 [`AGENTS.md`](AGENTS.md) 和 [`docs/agent/`](docs/agent/)。
 ## 📝 许可协议
 
 本项目使用 [GNU General Public License v3.0](LICENSE)。
+
+<a id="add-your-site"></a>
+
+## 添加你的站点
+
+[案例展示](https://cyc.earth/showcase) 上现在挂着两个在线站点：[Guoqi Sun](https://cyc.earth) 和 [asealvin 的骑行](https://cycling.asealvin.com)。第三张卡是空位，点开会到这里。
+
+用 pull request 加上你的站点：
+
+1. Fork 这个仓库，在 [`src/showcase.yml`](src/showcase.yml) 已有站点后面加一条。
+2. 提交 pull request。标题可以写成 `:sparkles: feat(showcase): add <name>`。
+3. 合并之后，这张卡会出现在展示里。最后那张空卡仍留在末尾。
+
+```yaml
+- id: your-id
+  tone: 3
+  avatarUrl: https://example.com/avatar.png
+  name: Your name
+  role: One short line
+  team: Live · your.domain
+  bio: One or two sentences about the site.
+  tags: [Rides, Globe]
+  url: https://your.domain
+  zh:
+    role: 一行说明
+    team: 在线 · your.domain
+    bio: 一两句介绍。
+    tags: [骑行, 地球仪]
+```
+
+`id` 不能重复。`tone` 是 1 到 5 的数字。`url` 是公开的 `https` 站点。填写 `avatarUrl`，或者不填它、改填 `avatarSeed` 和 `avatarBackground`（6 位十六进制，不要 `#`）。`zh` 可以不写。写了的话，中文界面用这段文案；没写就用上面的英文。`team` 写短一点，长度大概像 `在线 · cyc.earth`。太长会在工牌上被截断。条形码下面的数字是 `url` 的哈希。
+
+只放公开信息。不要写入 token、内网站点或骑行文件。
 
 ## 🤝 贡献
 

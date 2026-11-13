@@ -1,23 +1,27 @@
-import { type ShowcaseSite, showcaseSites } from '@/shared/lib/showcase'
+import {
+  type ShowcaseSite,
+  showcaseCopy,
+  showcaseSites,
+} from '@/shared/lib/showcase'
+import { githubRepositoryUrl } from '@/shared/lib/site'
 
-export { showcaseSites }
+export { showcaseCopy, showcaseSites }
 
-export const demoSiteIds = showcaseSites.flatMap((site) =>
-  site.id === 'cyc' ? [] : [site.id],
-)
-
-export function showcaseSiteById(id: string) {
-  return showcaseSites.find((site) => site.id === id)
-}
-
-/** Stable portrait from the DiceBear lorelei avatar API. */
+/** Portrait for a card: a direct image, or a stable DiceBear lorelei avatar. */
 export function avatarUrl(
-  site: Pick<ShowcaseSite, 'avatarSeed' | 'avatarBackground'>,
+  site: Pick<ShowcaseSite, 'avatarUrl' | 'avatarSeed' | 'avatarBackground'>,
 ) {
+  if (site.avatarUrl) return site.avatarUrl
   const params = new URLSearchParams({
-    seed: site.avatarSeed,
+    seed: site.avatarSeed ?? '',
     size: '128',
-    backgroundColor: site.avatarBackground,
+    backgroundColor: site.avatarBackground ?? '',
   })
   return `https://api.dicebear.com/9.x/lorelei/png?${params.toString()}`
+}
+
+/** README section that explains how to add a showcase card. */
+export function showcaseContributeUrl(locale: string) {
+  const readme = locale === 'zh' ? 'README_zh.md' : 'README.md'
+  return `${githubRepositoryUrl}/blob/main/${readme}#add-your-site`
 }

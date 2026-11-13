@@ -1,27 +1,30 @@
-- id: cyc
+# Live sites on the showcase rail. The page adds one empty card after these.
+# To add a site, follow "Add your site" in README.md (README_zh.md in Chinese).
+- id: guoqi
   tone: 1
-  avatarSeed: cyc-earth
-  avatarBackground: c5d7f2
-  name: cyc.earth
-  role: Personal cycling home
+  avatarUrl: https://avatars.githubusercontent.com/u/79169717?v=4
+  name: Guoqi Sun
+  role: Rider and maker
   team: Live · cyc.earth
-  bio: A globe of every ride, with a year heatmap, clustered tracks, and summary charts.
-  tags: [Globe, Heatmap, Tracks]
-- id: ridge
+  bio: I ride, then leave the routes on a globe I can open again. This card is me, and the site is cyc.earth.
+  tags: [Rides, Globe, Home]
+  url: https://cyc.earth
+  zh:
+    role: 骑行的人，也是作者
+    team: 在线 · cyc.earth
+    bio: 骑完，把路线留在一个还能再打开的地球上。这张卡是我，站点是 cyc.earth。
+    tags: [骑行, 地球, 主页]
+- id: asealvin
   tone: 2
-  avatarSeed: ridge-notes
-  avatarBackground: c7e7d4
-  name: Ridge Notes
-  role: Climb journal
-  team: Demo · Notes
-  bio: "A quiet log of hills: grade, weather, and the gear you wish you had brought."
-  tags: [Climbs, Journal]
-- id: spoke
-  tone: 3
-  avatarSeed: spoke-room
-  avatarBackground: f3ddb4
-  name: Spoke Room
-  role: Neighborhood bike shop
-  team: Demo · Shop
-  bio: Service bookings, a small used wall, and the Saturday group ride that leaves from the door.
-  tags: [Service, Shop]
+  avatarUrl: https://avatars.githubusercontent.com/u/56624308?v=4
+  name: asealvin
+  role: Personal cycling record
+  team: Live · asealvin
+  bio: One rider's seasons on the same globe. Every ride, a year heatmap, clustered tracks, and summary charts.
+  tags: [Rides, Heatmap, Tracks]
+  url: https://cycling.asealvin.com
+  zh:
+    role: 个人骑行记录
+    team: 在线 · asealvin
+    bio: 一个人的骑行季。同一个地球仪上的每一次骑行，加上年度热力图、轨迹墙和汇总图。
+    tags: [骑行, 热力图, 轨迹]

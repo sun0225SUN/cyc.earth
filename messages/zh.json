@@ -221,7 +221,12 @@
   },
   "showcase": {
     "title": "展示 · cyc.earth",
-    "description": "一条站点挂绳。最前面是 cyc.earth，后面是几个示例网站。",
+    "description": "Guoqi Sun 的 cyc.earth、asealvin 的骑行，以及一张提交新案例的空卡。",
+    "submitName": "添加案例",
+    "submitRole": "待定",
+    "submitTeam": "提交 PR",
+    "submitFootnote": "打开 README",
+    "submitLabel": "添加你的案例。打开 GitHub README，在那里提交 pull request",
     "eyebrow": "展示 · {count} 个站点",
     "heading": "一条可以翻看的站点墙。",
     "caption": "沿挂绳掠过选中，下拉工牌，再点击翻面。",

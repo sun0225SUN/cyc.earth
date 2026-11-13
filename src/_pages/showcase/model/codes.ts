@@ -101,7 +101,7 @@ export function scanCode(value: string) {
 export function qrModules(text: string) {
   const qr = QRCode.create(text, { errorCorrectionLevel: 'M' })
   const size = qr.modules.size
-  const quiet = 2
+  const quiet = 4
   const span = size + quiet * 2
   let d = ''
   for (let row = 0; row < size; row++) {

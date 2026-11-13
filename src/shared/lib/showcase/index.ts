@@ -3,4 +3,5 @@ import { parseShowcaseSites } from './parse-showcase'
 
 export const showcaseSites = parseShowcaseSites(raw)
 
-export type { ShowcaseSite, ShowcaseTone } from './parse-showcase'
+export type { ShowcaseCopy, ShowcaseSite, ShowcaseTone } from './parse-showcase'
+export { showcaseCopy } from './parse-showcase'

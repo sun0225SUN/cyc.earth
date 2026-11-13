@@ -17,7 +17,7 @@ test('turns barcode bits into a path a scanner can read', () => {
 test('draws a QR code whose payload is the site url', () => {
   const qr = qrModules('https://cyc.earth')
   expect(qr.size).toBeGreaterThan(21)
-  expect(qr.d).toContain('M2 2h1v1h-1z')
+  expect(qr.d).toContain('M4 4h1v1h-1z')
 })
 
 test('keeps a stable 12 digit barcode payload', () => {

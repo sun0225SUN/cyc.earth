@@ -221,7 +221,12 @@
   },
   "showcase": {
     "title": "Showcase · cyc.earth",
-    "description": "A lanyard rail of sites. cyc.earth hangs first, then a handful of demo sites.",
+    "description": "Guoqi Sun's cyc.earth, asealvin's rides, and an open card for a new site.",
+    "submitName": "Add a site",
+    "submitRole": "Open slot",
+    "submitTeam": "Submit a PR",
+    "submitFootnote": "Open the README",
+    "submitLabel": "Add your site. Opens the GitHub README, where you submit a pull request",
     "eyebrow": "Showcase · {count, plural, one {# site} other {# sites}}",
     "heading": "A rail of sites you can flip through.",
     "caption": "Brush along the rail, pull a badge down, then click to flip it.",

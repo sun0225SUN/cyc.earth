@@ -29,8 +29,17 @@ export interface LanyardMember {
   tone?: 1 | 2 | 3 | 4 | 5
   /** Extra lanyard length in pixels at a 124 px badge; it scales with the badge. */
   drop?: number
-  /** Absolute URL encoded in the scannable barcode and QR code. */
+  /** Absolute URL encoded in the QR code. The barcode number is a hash of it. */
   scan?: string
+  /** Dashed empty portrait. The card is an open slot, not a site yet. */
+  placeholder?: boolean
+  /** Replaces the barcode on a placeholder card. */
+  footnote?: string
+  /** When set, a click opens this URL instead of flipping the badge. */
+  href?: string
+  external?: boolean
+  /** Accessible name when it should say more than the printed name and role. */
+  label?: string
 }
 
 export interface TeamLanyardRailLabels {
@@ -420,6 +429,88 @@ function Silhouette() {
   )
 }
 
+function OpenSlotMark() {
+  return (
+    <span className='text-muted-foreground grid size-full place-items-center rounded-full border border-dashed border-current'>
+      <svg
+        aria-hidden='true'
+        viewBox='0 0 24 24'
+        className='size-[42%]'
+        fill='none'
+      >
+        <path
+          d='M12 5v14M5 12h14'
+          stroke='currentColor'
+          strokeWidth='1.6'
+          strokeLinecap='round'
+        />
+      </svg>
+    </span>
+  )
+}
+
+function BadgeControl({
+  item,
+  index,
+  flipped,
+  buttonRef,
+  children,
+  className,
+  style,
+  tabIndex,
+  onFocus,
+  onClick,
+  'aria-describedby': describedBy,
+  'data-flipped': dataFlipped,
+  'data-active': dataActive,
+}: {
+  item: LanyardMember
+  index: number
+  flipped: boolean
+  buttonRef: (node: HTMLElement | null) => void
+  children: React.ReactNode
+  className?: string
+  style?: React.CSSProperties
+  tabIndex?: number
+  onFocus?: React.FocusEventHandler<HTMLElement>
+  onClick?: React.MouseEventHandler<HTMLElement>
+  'aria-describedby'?: string
+  'data-flipped'?: string
+  'data-active'?: boolean
+}) {
+  const label = item.label ?? `${item.name}, ${item.role}`
+  const shared = {
+    className,
+    style,
+    tabIndex,
+    onFocus,
+    onClick,
+    'aria-describedby': describedBy,
+    'data-badge': index,
+    'data-flipped': dataFlipped,
+    'data-active': dataActive,
+    'aria-label': label,
+  }
+  if (item.href) {
+    return (
+      <a
+        {...shared}
+        ref={buttonRef}
+        href={item.href}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noreferrer' : undefined}
+      >
+        {children}
+      </a>
+    )
+  }
+  return (
+    <button {...shared} ref={buttonRef} type='button' aria-pressed={flipped}>
+      {children}
+    </button>
+  )
+}
+
 const BadgeFaces = React.memo(function BadgeFaces({
   item,
   tone,
@@ -440,7 +531,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
     <>
       <span
         data-face='front'
-        className='border-border bg-card text-card-foreground absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border px-[0.8em] pb-[0.7em] backface-hidden'
+        className={`border-border bg-card text-card-foreground absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border px-[0.8em] pb-[0.7em] backface-hidden ${item.placeholder ? 'border-dashed' : ''}`}
         style={{ transform: 'translateZ(1px)' }}
       >
         <Band tone={tone} tall />
@@ -453,17 +544,23 @@ const BadgeFaces = React.memo(function BadgeFaces({
           }}
         >
           <span className='bg-muted relative block size-full overflow-hidden rounded-full'>
-            <Silhouette />
-            {!failed && (
-              // biome-ignore lint/performance/noImgElement: DiceBear portrait, with a silhouette fallback
-              <img
-                src={item.image}
-                alt=''
-                draggable={false}
-                decoding='async'
-                onError={() => setFailed(true)}
-                className='pointer-events-none absolute inset-0 block size-full object-cover select-none'
-              />
+            {item.placeholder ? (
+              <OpenSlotMark />
+            ) : (
+              <>
+                <Silhouette />
+                {!failed && (
+                  // biome-ignore lint/performance/noImgElement: DiceBear portrait, with a silhouette fallback
+                  <img
+                    src={item.image}
+                    alt=''
+                    draggable={false}
+                    decoding='async'
+                    onError={() => setFailed(true)}
+                    className='pointer-events-none absolute inset-0 block size-full object-cover select-none'
+                  />
+                )}
+              </>
             )}
           </span>
         </span>
@@ -479,19 +576,25 @@ const BadgeFaces = React.memo(function BadgeFaces({
           </span>
         )}
         <span className='border-border mt-auto block w-full border-t border-dashed pt-[0.5em]'>
-          <span className='block rounded-[0.25em] bg-white px-[0.15em] pt-[0.2em] pb-[0.15em]'>
-            <svg
-              aria-label={bars.text}
-              viewBox={`0 0 ${bars.width} 20`}
-              preserveAspectRatio='none'
-              className='block h-[1.6em] w-full text-black'
-            >
-              <path d={bars.d} fill='currentColor' />
-            </svg>
-            <span className='mt-[0.15em] block text-center font-mono text-[0.48em] tracking-[0.14em] text-black'>
-              {bars.text}
+          {item.placeholder ? (
+            <span className='text-muted-foreground block py-[0.7em] text-center text-[0.62em] leading-snug tracking-[0.08em]'>
+              {item.footnote}
             </span>
-          </span>
+          ) : (
+            <span className='block px-[0.15em] pt-[0.2em] pb-[0.15em]'>
+              <svg
+                aria-label={bars.text}
+                viewBox={`0 0 ${bars.width} 20`}
+                preserveAspectRatio='none'
+                className='block h-[1.6em] w-full'
+              >
+                <path d={bars.d} fill='currentColor' />
+              </svg>
+              <span className='mt-[0.15em] block text-center font-mono text-[0.48em] tracking-[0.14em]'>
+                {bars.text}
+              </span>
+            </span>
+          )}
         </span>
         <Finish />
       </span>
@@ -502,36 +605,36 @@ const BadgeFaces = React.memo(function BadgeFaces({
       >
         <Band tone={tone} />
         <Hole />
-        <span className='absolute inset-x-[0.85em] top-[2.6em] block'>
-          <span className='block truncate text-[0.95em] leading-tight font-semibold'>
-            {item.name}
+        <span className='absolute inset-x-[0.85em] top-[2.6em] bottom-[5.2em] flex flex-col gap-[0.4em] overflow-hidden'>
+          <span>
+            <span className='block truncate text-[0.95em] leading-tight font-semibold'>
+              {item.name}
+            </span>
+            <span className='text-muted-foreground block truncate text-[0.72em] leading-snug'>
+              {item.role}
+            </span>
           </span>
-          <span className='text-muted-foreground block truncate text-[0.72em] leading-snug'>
-            {item.role}
-          </span>
-        </span>
-        {item.bio && (
-          <span className='absolute inset-x-[0.85em] top-[5.1em] block'>
+          {item.bio && (
             <span
               data-bio
-              className='line-clamp-4 block text-[0.74em] leading-[1.4]'
+              className='line-clamp-4 min-h-0 text-[0.74em] leading-[1.4]'
             >
               {item.bio}
             </span>
-          </span>
-        )}
-        {tags.length > 0 && (
-          <span className='absolute inset-x-[0.85em] top-[9.8em] flex flex-wrap gap-[0.28em]'>
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className='border-border bg-muted/60 text-muted-foreground block rounded-full border px-[0.6em] py-[0.16em] text-[0.6em] leading-tight'
-              >
-                {tag}
-              </span>
-            ))}
-          </span>
-        )}
+          )}
+          {tags.length > 0 && (
+            <span className='mt-auto flex flex-wrap gap-[0.28em]'>
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className='border-border bg-muted/60 text-muted-foreground block rounded-full border px-[0.6em] py-[0.16em] text-[0.6em] leading-tight'
+                >
+                  {tag}
+                </span>
+              ))}
+            </span>
+          )}
+        </span>
         {links.length > 0 && (
           <span
             aria-hidden='true'
@@ -549,7 +652,7 @@ const BadgeFaces = React.memo(function BadgeFaces({
         <svg
           aria-label={scan}
           viewBox={`0 0 ${qr.size} ${qr.size}`}
-          className='absolute right-[0.7em] bottom-[0.7em] size-[4.2em] bg-white text-black'
+          className='absolute right-[0.7em] bottom-[0.7em] size-[4.2em] overflow-hidden rounded-[0.45em]'
         >
           <path d={qr.d} fill='currentColor' />
         </svg>
@@ -596,7 +699,7 @@ export function TeamLanyardRail({
   const straps = React.useRef([] as (HTMLSpanElement | null)[])
   const cords = React.useRef([] as (HTMLSpanElement | null)[])
   const hangs = React.useRef([] as (HTMLSpanElement | null)[])
-  const buttons = React.useRef([] as (HTMLButtonElement | null)[])
+  const buttons = React.useRef([] as (HTMLElement | null)[])
   const flips = React.useRef([] as (HTMLSpanElement | null)[])
   const shadows = React.useRef([] as (HTMLSpanElement | null)[])
   const linkLayers = React.useRef([] as (HTMLDivElement | null)[])
@@ -647,6 +750,7 @@ export function TeamLanyardRail({
     cyclic: false,
     activeControlled: false,
     flippedControlled: false,
+    skipFlip: [] as boolean[],
   })
   live.current = {
     ...live.current,
@@ -658,6 +762,7 @@ export function TeamLanyardRail({
     count,
     activeControlled: activeProp !== undefined,
     flippedControlled: flippedProp !== undefined,
+    skipFlip: items.map((item) => Boolean(item.href)),
   }
   const callbacks = React.useRef({ onActiveChange, onFlippedChange })
   callbacks.current = { onActiveChange, onFlippedChange }
@@ -1165,15 +1270,31 @@ export function TeamLanyardRail({
   React.useEffect(() => {
     if (!playing || reduced || count === 0 || !ready) return
     let timer = 0
+    function nextPlayable(index: number) {
+      const { count: total, skipFlip } = live.current
+      for (let step = 1; step <= total; step += 1) {
+        const candidate = (index + step) % total
+        if (!skipFlip[candidate]) return candidate
+      }
+      return null
+    }
     function front(index: number) {
-      setActive(index)
-      timer = window.setTimeout(() => flip(index), FLIP_DELAY)
+      const target = live.current.skipFlip[index] ? nextPlayable(index) : index
+      if (target === null) return
+      setActive(target)
+      timer = window.setTimeout(() => flip(target), FLIP_DELAY)
     }
     function flip(index: number) {
+      if (live.current.skipFlip[index]) {
+        const target = nextPlayable(index)
+        if (target !== null) front(target)
+        return
+      }
       setFlipped(index)
       timer = window.setTimeout(() => {
         setFlipped(null)
-        front((index + 1) % Math.max(1, live.current.count))
+        const target = nextPlayable(index)
+        if (target !== null) front(target)
       }, interval)
     }
     const current = live.current.active
@@ -1766,19 +1887,18 @@ export function TeamLanyardRail({
                         className='lanyard-shadow absolute inset-0 block'
                       />
                     </span>
-                    <button
-                      ref={(node) => {
+                    <BadgeControl
+                      item={item}
+                      index={i}
+                      flipped={isFlipped}
+                      buttonRef={(node) => {
                         buttons.current[i] = node
                       }}
-                      type='button'
-                      data-badge={i}
                       data-flipped={isFlipped ? 'true' : 'false'}
                       data-active={isActive || undefined}
                       tabIndex={i === (active ?? focusIndex) ? 0 : -1}
-                      aria-label={`${item.name}, ${item.role}`}
                       aria-describedby={`${uid}-caption`}
-                      aria-pressed={isFlipped}
-                      className='focus-visible:outline-ring pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left outline-none focus-visible:outline focus-visible:outline-offset-4'
+                      className='focus-visible:outline-ring pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left text-inherit no-underline outline-none focus-visible:outline focus-visible:outline-offset-4'
                       style={{
                         top: cardOffset,
                         width: W,
@@ -1795,7 +1915,17 @@ export function TeamLanyardRail({
                       onClick={(event) => {
                         const pending = pendingOpen.current
                         pendingOpen.current = -1
-                        if (event.detail === 0 || pending === i) toggle(i)
+                        const open = event.detail === 0 || pending === i
+                        if (!open) {
+                          event.preventDefault()
+                          return
+                        }
+                        if (item.href) {
+                          stop()
+                          return
+                        }
+                        event.preventDefault()
+                        toggle(i)
                       }}
                     >
                       <span
@@ -1810,7 +1940,7 @@ export function TeamLanyardRail({
                       >
                         <BadgeFaces item={item} tone={tone} />
                       </span>
-                    </button>
+                    </BadgeControl>
                     <span
                       aria-hidden='true'
                       className='pointer-events-none absolute block'

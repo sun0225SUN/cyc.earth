@@ -1,9 +1,14 @@
 import { ArrowLeft } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
-import { getPathname, Link } from '@/shared/i18n/navigation'
-import { githubRepositoryUrl, productionSiteUrl } from '@/shared/lib/site'
-import { avatarUrl, showcaseSites } from '../model/showcase-sites'
+import { Link } from '@/shared/i18n/navigation'
+import { githubRepositoryUrl } from '@/shared/lib/site'
+import {
+  avatarUrl,
+  showcaseContributeUrl,
+  showcaseCopy,
+  showcaseSites,
+} from '../model/showcase-sites'
 import { type LanyardMember, TeamLanyardRail } from './team-lanyard-rail'
 
 export async function generateMetadata() {
@@ -18,39 +23,47 @@ function member(
   t: Awaited<ReturnType<typeof getTranslations<'showcase'>>>,
   site: (typeof showcaseSites)[number],
   locale: Awaited<ReturnType<typeof getLocale>>,
-  home: string,
 ): LanyardMember {
-  const links =
-    site.id === 'cyc'
-      ? [
-          { label: t('open'), href: home },
-          {
-            label: t('github'),
-            href: githubRepositoryUrl,
-            external: true,
-          },
-        ]
-      : [
-          {
-            label: t('visit'),
-            href: getPathname({
-              locale,
-              href: `/showcase/${site.id}`,
-            }),
-          },
-        ]
+  const copy = showcaseCopy(site, locale)
+  const links = [
+    { label: t('visit'), href: site.url, external: true },
+    ...(site.id === 'guoqi'
+      ? [{ label: t('github'), href: githubRepositoryUrl, external: true }]
+      : []),
+  ]
 
   return {
     id: site.id,
     name: site.name,
-    role: site.role,
-    team: site.team,
+    role: copy.role,
+    team: copy.team,
     image: avatarUrl(site),
-    bio: site.bio,
-    tags: [...site.tags],
+    bio: copy.bio,
+    tags: [...copy.tags],
     links,
     tone: site.tone,
-    scan: new URL(links[0]?.href ?? '/', productionSiteUrl).href,
+    scan: site.url,
+  }
+}
+
+function submitSlot(
+  t: Awaited<ReturnType<typeof getTranslations<'showcase'>>>,
+  locale: string,
+): LanyardMember {
+  const href = showcaseContributeUrl(locale)
+  return {
+    id: 'submit',
+    name: t('submitName'),
+    role: t('submitRole'),
+    team: t('submitTeam'),
+    image: '',
+    footnote: t('submitFootnote'),
+    tone: 4,
+    placeholder: true,
+    href,
+    external: true,
+    scan: href,
+    label: t('submitLabel'),
   }
 }
 
@@ -65,8 +78,10 @@ export async function ShowcasePage({
 }) {
   const locale = await getLocale()
   const t = await getTranslations('showcase')
-  const home = getPathname({ locale, href: '/' })
-  const items = showcaseSites.map((site) => member(t, site, locale, home))
+  const items = [
+    ...showcaseSites.map((site) => member(t, site, locale)),
+    submitSlot(t, locale),
+  ]
 
   return (
     <div className='flex min-h-svh items-center'>
