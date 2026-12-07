@@ -206,7 +206,7 @@ Agent 说明在 [`AGENTS.md`](AGENTS.md) 和 [`docs/agent/`](docs/agent/)。
 
 欢迎提 issue 和 pull request。
 
-提交标题形如 `:emoji: type(scope): subject`，例如 `:sparkles: feat(map): add activity heatmap`。Lefthook 会格式化已暂存文件，Commitlint 检查说明，`pre-push` 会跑测试。
+提交使用仓库里的 czg 配置，运行 `bun cz`。标题形如 `:sparkles: feat(map): add activity heatmap`。Lefthook 会格式化已暂存文件，Commitlint 检查说明，`pre-push` 会跑测试。
 
 ## ⭐ Star 历史
 

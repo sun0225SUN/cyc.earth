@@ -206,7 +206,7 @@ Keep the entry public. Do not add tokens, private hosts, or ride files.
 
 Contributions are welcome. Open an issue or a pull request.
 
-Commit titles follow `:emoji: type(scope): subject`, for example `:sparkles: feat(map): add activity heatmap`. Lefthook formats staged files, Commitlint checks the message, and `pre-push` runs the tests.
+Commits use the repository czg config. Run `bun cz`. A title looks like `:sparkles: feat(map): add activity heatmap`. Lefthook formats staged files, Commitlint checks the message, and `pre-push` runs the tests.
 
 ## ⭐ Star History
 

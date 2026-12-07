@@ -8,6 +8,7 @@
     "build": "bun --bun next build",
     "start": "bun --bun next start",
     "test": "vitest run",
+    "cz": "czg",
     "typecheck": "tsc --noEmit",
     "lint": "biome check && bun run tailwind:lint",
     "format": "biome check --write",
@@ -47,8 +48,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "commitizen": "4.3.2",
-    "cz-git": "1.14.0",
+    "czg": "1.14.0",
     "jsdom": "^30.1.3",
     "lefthook": "2.2.4",
     "tailwind-lint": "0.17.2",
@@ -57,7 +57,7 @@
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "ignoreScripts": [
     "sharp",
     "unrs-resolver"
@@ -66,10 +66,5 @@
     "lefthook",
     "sharp",
     "unrs-resolver"
-  ],
-  "config": {
-    "commitizen": {
-      "path": "node_modules/cz-git"
-    }
-  }
+  ]
 }
