@@ -30,6 +30,7 @@ import {
   newestRideBounds,
 } from '../model/earth-intro'
 import { spinLongitudeDelta } from '../model/globe-spin'
+import { warmAppearanceStyles } from '../model/warm-appearance'
 import { MapToolbar } from './map-toolbar'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import './mapbox.css'
@@ -99,6 +100,7 @@ export function RideMap({
     styleRef.current =
       initialStyle === 'privacy' ? `privacy:${initial}` : initialStyle
     mapboxgl.accessToken = token
+    warmAppearanceStyles(token, initialStyle)
     const map = new mapboxgl.Map({
       container,
       style: rideMapStyle(initialStyle, initial) as
